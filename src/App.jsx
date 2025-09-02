@@ -17,10 +17,10 @@ function App() {
   return (
     <>
       <div className='border-2 border-blue-700 rounded-lg p-4 flex justify-center items-center'>
-        <div>{selected.map(user => <div key={user.id}>{user.name}</div>)}</div>
+        <div>{selected.map(user => <div key={user.id}>{user.firstName + " " + user.maidenName + " " + user.lastName}</div>)}</div>
         <div className=''><input type="text" placeholder='Search For a User...' value={count} onChange={e => setCount(e.target.value)}/></div>
       </div>
-      <div>{user.map(user => <div key={user.id}>{user.firstName + " " + user.maidenName + " " + user.lastName}</div>)}</div>
+      <div>{user.map(user => <div onClick={() => setSelected([...selected, user])} key={user.id}>{user.firstName + " " + user.maidenName + " " + user.lastName}</div>)}</div>
     </>
   )
 }
