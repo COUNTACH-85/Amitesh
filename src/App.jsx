@@ -11,7 +11,7 @@ function App() {
       setUsers(data.users);
     });
 
-  }, [count]);
+  }, [count,]);
 
 
   return (
